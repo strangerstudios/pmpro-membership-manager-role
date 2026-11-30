@@ -26,8 +26,6 @@ add_action( 'plugins_loaded', 'pmprommr_load_textdomain' );
 	Setup role on admin init
 */
 function pmprommr_setup_role() {
-	remove_role('pmpro_membership_manager');	//in case we updated the caps below
-
 	$caps = apply_filters( 'pmpro_membership_manager_caps', array(
 		'pmpro_memberships_menu' => true,
 		'pmpro_dashboard' => true,
@@ -63,7 +61,16 @@ function pmprommr_setup_role() {
 		'delete_users' => true,
 		'edit_users' => true,
 		'view_admin_dashboard' => true
-	    ));	
+	    ));
+
+	// Only remove/re-add the role if the capabilities have actually changed, so we don't
+	// write the entire roles option on every admin page load and admin-ajax request.
+	$existing_role = get_role( 'pmpro_membership_manager' );
+	if ( $existing_role && $existing_role->capabilities === $caps ) {
+		return;
+	}
+
+	remove_role('pmpro_membership_manager');	//in case we updated the caps below
 
 	add_role('pmpro_membership_manager', __( 'Membership Manager', 'pmpro-membership-manager-role' ), $caps );
 }
