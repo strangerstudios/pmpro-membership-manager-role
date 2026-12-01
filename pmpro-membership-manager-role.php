@@ -63,17 +63,15 @@ function pmprommr_setup_role() {
 		'view_admin_dashboard' => true
 	    ));	
 
-	$name = __( 'Membership Manager', 'pmpro-membership-manager-role' );
-
-	// Only rebuild the role if its name or caps have changed. This avoids writing the roles option on every admin page load.
+	// Skip the rebuild when the role already exists with these caps.
 	$roles = wp_roles()->roles;
-	if ( isset( $roles['pmpro_membership_manager'] ) && $roles['pmpro_membership_manager']['name'] === $name && $roles['pmpro_membership_manager']['capabilities'] == $caps ) {
+	if ( isset( $roles['pmpro_membership_manager'] ) && $roles['pmpro_membership_manager']['capabilities'] == $caps ) {
 		return;
 	}
 
 	remove_role('pmpro_membership_manager');	//in case we updated the caps above
 
-	add_role('pmpro_membership_manager', $name, $caps );
+	add_role('pmpro_membership_manager', __( 'Membership Manager', 'pmpro-membership-manager-role' ), $caps );
 }
 add_action('admin_init', 'pmprommr_setup_role');
 
