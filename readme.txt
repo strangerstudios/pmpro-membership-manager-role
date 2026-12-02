@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: pmpro, membership, role
 Requires at least: 5.2
 Tested up to: 7.1
-Stable tag: 0.3.5
+Stable tag: 0.3.6
 
 == Description ==
 
@@ -28,6 +28,10 @@ The Membership Manager role also adds specific capabilities for each page under 
 Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-membership-manager-role/issues
 
 == Changelog ==
+= 0.3.6 - 2026-12-02 =
+* BUG FIX: The Membership Manager role is now only rebuilt when its capabilities change, instead of on every admin page load and AJAX request. This also stops the default new user role from being reset to Subscriber when it is set to Membership Manager. #25 (@dparker1005)
+* BUG FIX: Editing members on Paid Memberships Pro 3.0+ now checks the `pmpro_edit_members` capability again. The plugin was wrongly switching it to `edit_users` on every PMPro version. #24 (@dparker1005)
+
 = 0.3.5 - 2026-11-13 =
 * ENHANCEMENT: Membership Managers can now export the Sales and Revenue report to CSV. #22 (@dparker1005)
 * BUG FIX: Membership Managers who also have the Subscriber role now keep the toolbar when PMPro's Hide Toolbar setting is on. #23 (@dparker1005)
